@@ -1,0 +1,1355 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODERMA — Guide utilisateur AQ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#1a2b5e;
+    --blue:#2b6cb0;
+    --light-blue:#7ab7e6;
+    --bg:#f8f9fb;
+    --border:#e5e9f0;
+    --muted:#6b778c;
+    --green:#2d6a4f;
+    --orange:#b7791f;
+    --red:#d9534f;
+}
+
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font:14px/1.6 Inter,Arial,sans-serif;
+}
+
+button,a {font:inherit;cursor:pointer}
+
+aside {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:250px;
+    background:white;
+    border-right:1px solid var(--border);
+    padding:32px 24px;
+    display:flex;
+    flex-direction:column;
+    z-index:10;
+}
+
+.brand-logo {
+    max-width:180px;
+    margin-bottom:40px;
+}
+
+.brand-logo img {
+    width:100%;
+    display:block;
+}
+
+.workspace {
+    font-size:11px;
+    letter-spacing:1px;
+    font-weight:700;
+    color:var(--muted);
+    margin:0 10px 15px;
+}
+
+.workspace small {
+    display:block;
+    margin-top:4px;
+    letter-spacing:0;
+    font-weight:400;
+}
+
+nav a {
+    display:block;
+    text-decoration:none;
+    color:var(--muted);
+    padding:12px;
+    margin-bottom:4px;
+    border-radius:6px;
+    font-weight:500;
+}
+
+nav a:hover {
+    background:#f4f6fa;
+    color:var(--navy);
+}
+
+nav a.active {
+    background:#eef1f6;
+    color:var(--navy);
+    font-weight:700;
+}
+
+.aside-bottom {
+    margin-top:auto;
+    font-size:11px;
+    color:var(--muted);
+}
+
+hr {
+    border:0;
+    border-top:1px solid var(--border);
+    margin:16px 0;
+}
+
+main {
+    margin-left:250px;
+}
+
+header {
+    min-height:70px;
+    padding:15px 40px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.breadcrumb {
+    color:var(--muted);
+    font-size:13px;
+}
+
+header select {
+    padding:8px 12px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    color:var(--navy);
+    background:white;
+}
+
+.notice {
+    padding:10px 30px;
+    text-align:center;
+    background:#fdfaf0;
+    color:#8a7a45;
+    font-size:11px;
+    border-bottom:1px solid #f2ebd9;
+}
+
+#app {
+    max-width:1400px;
+    padding:40px;
+    margin:auto;
+}
+
+.eyebrow {
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    margin-bottom:8px;
+}
+
+h1 {
+    font-family:"Playfair Display",Georgia,serif;
+    font-weight:400;
+    font-size:36px;
+    margin:0 0 10px;
+}
+
+h2 {
+    font-size:19px;
+    margin:0 0 12px;
+}
+
+h3 {
+    font-size:15px;
+    margin:0 0 8px;
+}
+
+p {
+    color:var(--muted);
+    margin:5px 0 15px;
+}
+
+.hero {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.hero p {
+    max-width:750px;
+}
+
+.hero-label {
+    display:inline-block;
+    background:#eef4fc;
+    color:var(--blue);
+    padding:5px 10px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:25px;
+    margin-bottom:22px;
+}
+
+.section-heading {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.section-number {
+    width:34px;
+    height:34px;
+    border-radius:7px;
+    background:#eef1f6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:var(--navy);
+    flex-shrink:0;
+}
+
+.info-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+}
+
+.info-card {
+    padding:18px;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-radius:7px;
+}
+
+.info-card p {
+    margin-bottom:0;
+    font-size:13px;
+}
+
+.step {
+    display:flex;
+    gap:15px;
+    margin-bottom:18px;
+    align-items:flex-start;
+}
+
+.step:last-child {
+    margin-bottom:0;
+}
+
+.step-number {
+    width:29px;
+    height:29px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--navy);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+}
+
+.step-content {
+    flex:1;
+}
+
+.step-content p {
+    font-size:13px;
+    margin:3px 0 0;
+}
+
+.tag {
+    display:inline-block;
+    padding:4px 9px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:700;
+    background:#eef2f6;
+    color:var(--navy);
+}
+
+.tag.green {
+    background:#eef7f0;
+    color:var(--green);
+}
+
+.tag.blue {
+    background:#eef4fc;
+    color:var(--blue);
+}
+
+.tag.orange {
+    background:#fef5e7;
+    color:var(--orange);
+}
+
+.tag.red {
+    background:#fdf0ef;
+    color:var(--red);
+}
+
+.tag.gray {
+    background:#eef2f6;
+    color:var(--muted);
+}
+
+.example {
+    background:#f8fafc;
+    border-left:3px solid var(--light-blue);
+    padding:16px 20px;
+    margin-top:15px;
+    border-radius:0 7px 7px 0;
+}
+
+.example strong {
+    display:block;
+    margin-bottom:6px;
+}
+
+.example p {
+    font-size:13px;
+    margin:3px 0;
+}
+
+.warning {
+    background:#fdfaf0;
+    border-left:3px solid #f0ad4e;
+    color:#806c39;
+    padding:15px 18px;
+    border-radius:0 7px 7px 0;
+    font-size:13px;
+    margin-top:15px;
+}
+
+.success {
+    background:#eef7f0;
+    border-left:3px solid var(--green);
+    padding:15px 18px;
+    border-radius:0 7px 7px 0;
+    color:var(--green);
+    font-size:13px;
+    margin-top:15px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+
+th,td {
+    text-align:left;
+    padding:13px 12px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+th {
+    background:#fafbfc;
+    color:var(--muted);
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.table-wrap {
+    overflow-x:auto;
+}
+
+.faq-item {
+    border-bottom:1px solid var(--border);
+}
+
+.faq-question {
+    width:100%;
+    border:0;
+    background:white;
+    color:var(--navy);
+    text-align:left;
+    padding:17px 5px;
+    display:flex;
+    justify-content:space-between;
+    font-weight:600;
+}
+
+.faq-answer {
+    display:none;
+    padding:0 5px 17px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.faq-item.open .faq-answer {
+    display:block;
+}
+
+.faq-item.open .faq-icon {
+    transform:rotate(180deg);
+}
+
+.faq-icon {
+    transition:.2s;
+}
+
+.search-guide {
+    width:100%;
+    max-width:450px;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    margin:0 0 20px;
+    color:var(--navy);
+}
+
+.search-guide:focus {
+    outline:none;
+    border-color:var(--light-blue);
+    box-shadow:0 0 0 3px rgba(122,183,230,.15);
+}
+
+.guide-section {
+    scroll-margin-top:25px;
+}
+
+.guide-section.hidden {
+    display:none;
+}
+
+.quick-nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:15px;
+}
+
+.quick-nav a {
+    color:var(--blue);
+    background:#eef4fc;
+    padding:8px 12px;
+    text-decoration:none;
+    font-size:12px;
+    border-radius:5px;
+}
+
+footer {
+    border-top:1px solid var(--border);
+    padding:24px 40px;
+    color:var(--muted);
+    font-size:11px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+@media(max-width:1000px) {
+    aside {width:200px;padding:20px 15px}
+    main {margin-left:200px}
+    #app {padding:24px}
+    header {padding:15px 20px}
+}
+
+@media(max-width:650px) {
+    aside {
+        position:static;
+        width:auto;
+        padding:16px;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .brand-logo {max-width:140px;margin-bottom:15px}
+    .workspace,.aside-bottom {display:none}
+    nav {display:flex;overflow-x:auto;gap:8px;margin-top:10px}
+    nav a {white-space:nowrap;margin:0;padding:8px 10px;font-size:12px}
+    main {margin:0}
+    #app {padding:16px}
+    .info-grid {grid-template-columns:1fr}
+    h1 {font-size:28px}
+    footer {flex-direction:column;text-align:center}
+    .hero,.panel {padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<aside>
+
+    <div class="brand-logo">
+        <img src="img/logo.png" alt="PRODERMA">
+    </div>
+
+    <div class="workspace">
+        ESPACE QUALITÉ
+        <small>Guide utilisateur AQ</small>
+    </div>
+
+    <nav>
+        <a href="index1.html">Vue d’ensemble</a>
+        <a href="register.html">Réclamations</a>
+        <a href="actions.html">Actions CAPA</a>
+        <a href="history.html">Historique</a>
+        <a href="specs.html" class="active">Guide & spécifications</a>
+    </nav>
+
+    <div class="aside-bottom">
+        La qualité, à chaque étape.
+        <hr>
+        PRODERMA<br>
+        Documentation utilisateur AQ
+    </div>
+
+</aside>
+
+<main>
+
+<header>
+    <div class="breadcrumb">
+        Gestion des réclamations / <strong>Guide utilisateur AQ</strong>
+    </div>
+
+    <label>
+        <select id="guideRole">
+            <option>AQ — Responsable Qualité</option>
+        </select>
+    </label>
+</header>
+
+<div class="notice">
+    DOCUMENTATION INTERNE · GUIDE D’UTILISATION DE L’ESPACE ASSURANCE QUALITÉ
+</div>
+
+<section id="app">
+
+<div class="hero">
+
+    <span class="hero-label">MANUEL UTILISATEUR · ESPACE AQ</span>
+
+    <div class="eyebrow">PRODERMA / GESTION DE LA QUALITÉ</div>
+
+    <h1>Guide d'utilisation du logiciel</h1>
+
+    <p>
+        Ce guide accompagne le responsable Assurance Qualité dans
+        l'utilisation du logiciel de gestion des réclamations,
+        des actions correctives et préventives (CAPA) et du suivi
+        de la traçabilité.
+    </p>
+
+    <p>
+        Il présente les principales fonctionnalités, les étapes
+        de travail et les bonnes pratiques à respecter.
+    </p>
+
+    <div class="quick-nav">
+        <a href="#role">Rôle AQ</a>
+        <a href="#navigation">Navigation</a>
+        <a href="#reclamations">Réclamations</a>
+        <a href="#capa">Actions CAPA</a>
+        <a href="#statuts">Statuts</a>
+        <a href="#historique">Historique</a>
+        <a href="#bonnes-pratiques">Bonnes pratiques</a>
+        <a href="#faq">FAQ</a>
+    </div>
+
+</div>
+
+<input
+    type="search"
+    class="search-guide"
+    id="guideSearch"
+    placeholder="Rechercher dans le guide..."
+>
+
+<!-- 01 ROLE AQ -->
+
+<div class="panel guide-section" id="role">
+
+    <div class="section-heading">
+        <span class="section-number">01</span>
+        <h2>Rôle du responsable Assurance Qualité</h2>
+    </div>
+
+    <p>
+        Le responsable AQ assure le suivi des réclamations et
+        veille à ce que les problèmes identifiés soient analysés,
+        traités et suivis jusqu'à leur résolution.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>Suivi des réclamations</h3>
+            <p>
+                Consulter les réclamations reçues, analyser les
+                informations et identifier les problèmes nécessitant
+                une action.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Analyse des causes</h3>
+            <p>
+                Identifier les causes des problèmes constatés
+                afin de déterminer les actions adaptées.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Gestion des CAPA</h3>
+            <p>
+                Créer les actions correctives et préventives,
+                désigner les responsables et fixer les échéances.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Vérification et traçabilité</h3>
+            <p>
+                Suivre l'avancement des actions et conserver
+                les informations relatives aux modifications
+                et aux événements.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="success">
+        <strong>Mission principale :</strong>
+        assurer le suivi de chaque problème jusqu'à la vérification
+        de l'efficacité des actions mises en place.
+    </div>
+
+</div>
+
+<!-- 02 NAVIGATION -->
+
+<div class="panel guide-section" id="navigation">
+
+    <div class="section-heading">
+        <span class="section-number">02</span>
+        <h2>Présentation des différentes pages</h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Page</th>
+                    <th>Fonction</th>
+                    <th>Utilisation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><strong>Vue d'ensemble</strong></td>
+                    <td>Tableau de bord général</td>
+                    <td>Consulter les indicateurs et la situation globale.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Réclamations</strong></td>
+                    <td>Gestion des dossiers clients</td>
+                    <td>Consulter et traiter les réclamations reçues.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Actions CAPA</strong></td>
+                    <td>Gestion des actions correctives et préventives</td>
+                    <td>Créer, modifier et suivre les actions.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Historique</strong></td>
+                    <td>Traçabilité des événements</td>
+                    <td>Consulter les opérations et modifications enregistrées dans le journal.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Guide & spécifications</strong></td>
+                    <td>Documentation utilisateur</td>
+                    <td>Consulter les procédures d'utilisation.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- 03 RECLAMATIONS -->
+
+<div class="panel guide-section" id="reclamations">
+
+    <div class="section-heading">
+        <span class="section-number">03</span>
+        <h2>Gestion des réclamations</h2>
+    </div>
+
+    <p>
+        La page Réclamations permet de suivre les dossiers
+        transmis à l'Assurance Qualité.
+    </p>
+
+    <h3>Procédure de traitement</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+            <strong>Accéder à la page Réclamations</strong>
+            <p>
+                Cliquer sur « Réclamations » dans le menu latéral
+                pour accéder aux dossiers disponibles.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+            <strong>Consulter les informations</strong>
+            <p>
+                Examiner la référence, le problème signalé,
+                l'origine et les informations du dossier.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+            <strong>Analyser la réclamation</strong>
+            <p>
+                Identifier la nature du problème et déterminer
+                si une action corrective ou préventive est nécessaire.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-content">
+            <strong>Assurer le suivi</strong>
+            <p>
+                Utiliser les fonctionnalités disponibles dans le
+                logiciel pour suivre le traitement du dossier.
+            </p>
+        </div>
+    </div>
+
+    <div class="warning">
+        Les opérations exactes de création, d'affectation et de
+        changement de statut dépendent des fonctionnalités
+        disponibles dans la page Réclamations.
+    </div>
+
+</div>
+
+<!-- 04 CAPA -->
+
+<div class="panel guide-section" id="capa">
+
+    <div class="section-heading">
+        <span class="section-number">04</span>
+        <h2>Gestion des actions CAPA</h2>
+    </div>
+
+    <p>
+        CAPA signifie Corrective And Preventive Actions :
+        actions correctives et préventives.
+    </p>
+
+    <p>
+        Cette page permet de formaliser les actions nécessaires
+        pour corriger un problème et éviter sa répétition.
+    </p>
+
+    <h3>4.1 Créer une nouvelle action CAPA</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+            <strong>Ouvrir Actions CAPA</strong>
+            <p>
+                Sélectionner « Actions CAPA » dans le menu latéral.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+            <strong>Cliquer sur Nouvelle action CAPA</strong>
+            <p>
+                Le formulaire de création s'affiche automatiquement.
+                Une référence est générée, par exemple CAPA-001.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+            <strong>Renseigner les informations générales</strong>
+            <p>
+                Indiquer l'origine de l'action, le responsable,
+                la réclamation associée si nécessaire et la
+                description du problème.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-content">
+            <strong>Analyser les causes</strong>
+            <p>
+                Décrire la cause principale à l'origine du problème.
+                Cette étape permet de comprendre pourquoi le problème
+                s'est produit.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <div class="step-content">
+            <strong>Définir le plan d'action</strong>
+            <p>
+                Renseigner l'action corrective, l'action préventive,
+                la date de début et la date limite.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <div class="step-content">
+            <strong>Ajouter les justificatifs</strong>
+            <p>
+                Joindre les fichiers nécessaires au suivi :
+                rapports, fiches de contrôle ou autres documents.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">7</span>
+        <div class="step-content">
+            <strong>Enregistrer la CAPA</strong>
+            <p>
+                Cliquer sur « Enregistrer la CAPA ».
+                L'action apparaît ensuite dans le tableau de suivi.
+            </p>
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Exemple pratique : défaut de fermeture d'emballage</strong>
+        <p><b>Problème :</b> certains emballages présentent un défaut de fermeture.</p>
+        <p><b>Cause :</b> mauvais réglage de la machine de conditionnement.</p>
+        <p><b>Action corrective :</b> réparer et régler la machine.</p>
+        <p><b>Action préventive :</b> instaurer un contrôle quotidien.</p>
+        <p><b>Responsable :</b> Service Production.</p>
+        <p><b>Échéance :</b> 20/11/2026.</p>
+    </div>
+
+    <h3 style="margin-top:25px">4.2 Modifier une action CAPA</h3>
+
+    <p>
+        Dans le tableau de suivi, cliquer sur le bouton
+        <strong>Modifier</strong> correspondant à l'action souhaitée.
+    </p>
+
+    <p>
+        Le formulaire s'ouvre avec les informations déjà enregistrées.
+        Modifier les champs nécessaires puis cliquer sur
+        « Enregistrer les modifications ».
+    </p>
+
+    <h3 style="margin-top:25px">4.3 Consulter une action CAPA</h3>
+
+    <p>
+        Cliquer sur <strong>Voir</strong> pour afficher les détails :
+    </p>
+
+    <ul>
+        <li>Référence et réclamation associée.</li>
+        <li>Origine et responsable.</li>
+        <li>Description du problème et analyse des causes.</li>
+        <li>Actions correctives et préventives.</li>
+        <li>Dates de début et d'échéance.</li>
+        <li>Résultat de vérification et commentaire de clôture.</li>
+        <li>Noms des pièces justificatives enregistrées.</li>
+    </ul>
+
+    <h3 style="margin-top:25px">4.4 Supprimer une action</h3>
+
+    <p>
+        Le bouton « Supprimer » permet de supprimer une action
+        après confirmation.
+    </p>
+
+    <div class="warning">
+        Attention : la suppression retire définitivement l'action
+        des données locales de cette démonstration. Ne pas utiliser
+        cette fonction sans autorisation dans un environnement réel.
+    </div>
+
+</div>
+
+<!-- 05 STATUTS -->
+
+<div class="panel guide-section" id="statuts">
+
+    <div class="section-heading">
+        <span class="section-number">05</span>
+        <h2>Comprendre les statuts et les KPI</h2>
+    </div>
+
+    <h3>5.1 Les différents statuts</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Statut</th>
+                    <th>Signification</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><span class="tag gray">À traiter</span></td>
+                    <td>Action enregistrée, mais pas encore commencée.</td>
+                </tr>
+
+                <tr>
+                    <td><span class="tag blue">En cours</span></td>
+                    <td>Le responsable travaille sur la réalisation de l'action.</td>
+                </tr>
+
+                <tr>
+                    <td><span class="tag orange">En vérification</span></td>
+                    <td>L'action est réalisée et son efficacité doit être vérifiée.</td>
+                </tr>
+
+                <tr>
+                    <td><span class="tag green">Clôturée</span></td>
+                    <td>L'action est considérée comme terminée après vérification.</td>
+                </tr>
+
+                <tr>
+                    <td><span class="tag red">En retard</span></td>
+                    <td>L'échéance est dépassée et l'action n'est pas clôturée.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="warning">
+        Le statut « En retard » est calculé automatiquement à partir
+        de la date limite. Il ne remplace pas le statut de l'action.
+    </div>
+
+    <h3 style="margin-top:25px">5.2 Les indicateurs KPI</h3>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>Total des CAPA</h3>
+            <p>Nombre total des actions enregistrées.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>En cours</h3>
+            <p>Nombre d'actions au statut « En cours » ou « En vérification ».</p>
+        </div>
+
+        <div class="info-card">
+            <h3>En retard</h3>
+            <p>Nombre d'actions dont la date limite est dépassée et qui ne sont pas clôturées.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Clôturées</h3>
+            <p>Nombre d'actions ayant le statut « Clôturée ».</p>
+        </div>
+
+    </div>
+
+    <h3 style="margin-top:25px">5.3 Utiliser les filtres</h3>
+
+    <p>Le tableau CAPA propose trois moyens de recherche :</p>
+
+    <ul>
+        <li><strong>Recherche :</strong> retrouver une référence, un problème ou un responsable.</li>
+        <li><strong>Filtre par statut :</strong> afficher uniquement les actions correspondant à un statut.</li>
+        <li><strong>Filtre par origine :</strong> afficher les actions provenant d'une réclamation, d'un audit ou d'un contrôle qualité.</li>
+    </ul>
+
+</div>
+
+<!-- 06 HISTORIQUE -->
+
+<div class="panel guide-section" id="historique">
+
+    <div class="section-heading">
+        <span class="section-number">06</span>
+        <h2>Historique et traçabilité</h2>
+    </div>
+
+    <p>
+        La page Historique permet de consulter les événements
+        liés au traitement des dossiers et de comprendre
+        les changements effectués.
+    </p>
+
+    <h3>6.1 Informations disponibles</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Colonne</th>
+                    <th>Explication</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Date / Heure</td>
+                    <td>Date et heure de l'événement.</td>
+                </tr>
+
+                <tr>
+                    <td>Type</td>
+                    <td>Création, modification, validation, alerte ou transfert.</td>
+                </tr>
+
+                <tr>
+                    <td>Acteur / Source</td>
+                    <td>Utilisateur ou système à l'origine de l'événement.</td>
+                </tr>
+
+                <tr>
+                    <td>Objet</td>
+                    <td>Description de l'opération effectuée.</td>
+                </tr>
+
+                <tr>
+                    <td>Avant</td>
+                    <td>Valeur avant la modification.</td>
+                </tr>
+
+                <tr>
+                    <td>Après</td>
+                    <td>Nouvelle valeur après la modification.</td>
+                </tr>
+
+                <tr>
+                    <td>Référence</td>
+                    <td>Identifiant du dossier ou de l'action concernée.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3 style="margin-top:25px">6.2 Pourquoi consulter l'historique ?</h3>
+
+    <ul>
+        <li>Comprendre les changements effectués sur un dossier.</li>
+        <li>Identifier les opérations et leurs auteurs lorsqu'ils sont renseignés.</li>
+        <li>Suivre les différentes étapes d'une réclamation.</li>
+        <li>Consulter les informations avant et après modification.</li>
+        <li>Disposer d'un support de suivi pour les revues qualité.</li>
+    </ul>
+
+    <div class="warning">
+        Dans la version de démonstration fournie, le tableau Historique
+        contient des événements statiques. Il n'est pas encore relié
+        automatiquement aux opérations de la page CAPA.
+        Le journal affiché n'est pas une piste d'audit sécurisée.
+    </div>
+
+</div>
+
+<!-- 07 BONNES PRATIQUES -->
+
+<div class="panel guide-section" id="bonnes-pratiques">
+
+    <div class="section-heading">
+        <span class="section-number">07</span>
+        <h2>Bonnes pratiques pour le responsable AQ</h2>
+    </div>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+            <strong>Décrire précisément le problème</strong>
+            <p>
+                Utiliser des informations claires, objectives
+                et compréhensibles.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+            <strong>Identifier la véritable cause</strong>
+            <p>
+                Ne pas se limiter à décrire le problème.
+                Rechercher la cause qui l'a provoqué.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+            <strong>Désigner un responsable</strong>
+            <p>
+                Chaque action doit avoir un responsable clairement identifié.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-content">
+            <strong>Fixer une échéance réaliste</strong>
+            <p>
+                Déterminer une date limite adaptée à la nature
+                et à la complexité de l'action.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <div class="step-content">
+            <strong>Conserver les justificatifs</strong>
+            <p>
+                Préparer les rapports et documents nécessaires
+                pour démontrer la réalisation des actions.
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <div class="step-content">
+            <strong>Vérifier l'efficacité</strong>
+            <p>
+                Vérifier que l'action a réellement corrigé le problème
+                et qu'il ne se reproduit pas.
+            </p>
+        </div>
+    </div>
+
+    <div class="success">
+        Une CAPA ne doit pas être considérée comme terminée
+        uniquement parce que l'action a été réalisée.
+        La vérification de son efficacité est également essentielle.
+    </div>
+
+</div>
+
+<!-- 08 FAQ -->
+
+<div class="panel guide-section" id="faq">
+
+    <div class="section-heading">
+        <span class="section-number">08</span>
+        <h2>Questions fréquentes</h2>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Quelle est la différence entre une action corrective et préventive ?
+            <span class="faq-icon">⌄</span>
+        </button>
+        <div class="faq-answer">
+            L'action corrective permet de corriger un problème déjà
+            constaté. L'action préventive vise à éviter que ce problème
+            ou un problème similaire se reproduise.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Puis-je créer une CAPA sans réclamation associée ?
+            <span class="faq-icon">⌄</span>
+        </button>
+        <div class="faq-answer">
+            Oui. Le champ Réclamation associée est facultatif.
+            Une CAPA peut provenir d'un audit interne, d'un contrôle
+            qualité ou d'une non-conformité.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Comment savoir si une action est en retard ?
+            <span class="faq-icon">⌄</span>
+        </button>
+        <div class="faq-answer">
+            Le logiciel compare automatiquement la date limite
+            avec la date actuelle. Si la date est dépassée et que
+            l'action n'est pas clôturée, le badge « En retard »
+            apparaît.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Puis-je ajouter plusieurs pièces justificatives ?
+            <span class="faq-icon">⌄</span>
+        </button>
+        <div class="faq-answer">
+            Oui, le formulaire accepte plusieurs fichiers.
+            Toutefois, dans la version actuelle de démonstration,
+            seuls leurs noms sont mémorisés, pas leur contenu.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Est-ce que l'historique enregistre automatiquement les modifications CAPA ?
+            <span class="faq-icon">⌄</span>
+        </button>
+        <div class="faq-answer">
+            Non, pas dans le code actuel fourni. La page Historique
+            affiche des événements de démonstration statiques.
+            Une connexion entre les deux modules devra être développée
+            pour enregistrer automatiquement les événements.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Où sont enregistrées les données ?
+            <span class="faq-icon">⌄</span>
+        </button>
+        <div class="faq-answer">
+            Dans la version actuelle des Actions CAPA, les données
+            sont stockées dans le localStorage du navigateur.
+            Elles ne sont donc pas automatiquement partagées entre
+            plusieurs utilisateurs ou ordinateurs.
+        </div>
+    </div>
+
+</div>
+
+<!-- 09 LIMITES -->
+
+<div class="panel guide-section" id="limites">
+
+    <div class="section-heading">
+        <span class="section-number">09</span>
+        <h2>Informations importantes sur la version actuelle</h2>
+    </div>
+
+    <p>
+        Le logiciel présenté est un prototype de démonstration.
+        Certaines fonctionnalités nécessitent encore une connexion
+        à une base de données et une gestion centralisée.
+    </p>
+
+    <ul>
+        <li>Les données CAPA sont stockées localement dans le navigateur.</li>
+        <li>Les noms des pièces jointes sont conservés, mais les fichiers eux-mêmes ne sont pas enregistrés.</li>
+        <li>L'historique affiché est statique et n'est pas automatiquement alimenté par les modifications.</li>
+        <li>Le sélecteur de rôle est une simulation et ne constitue pas une authentification sécurisée.</li>
+        <li>Les données de démonstration ne doivent pas être utilisées comme dossiers qualité officiels.</li>
+    </ul>
+
+    <div class="warning">
+        Avant toute utilisation opérationnelle, il est nécessaire
+        de mettre en place une base de données centralisée,
+        une authentification, une gestion des droits d'accès,
+        un stockage sécurisé des documents et une véritable
+        traçabilité des opérations.
+    </div>
+
+</div>
+
+<div class="panel">
+    <div class="eyebrow">PRODERMA / ASSURANCE QUALITÉ</div>
+    <h2>Objectif du guide</h2>
+    <p>
+        Accompagner le responsable AQ dans la gestion quotidienne
+        des réclamations, le suivi des actions correctives et
+        préventives et la consultation des informations de traçabilité.
+    </p>
+    <div class="success">
+        Une gestion qualité efficace repose sur trois éléments :
+        une analyse précise, des actions adaptées et une vérification
+        documentée de leur efficacité.
+    </div>
+</div>
+
+</section>
+
+<footer>
+    <span>PRODERMA · Gestion des réclamations & CAPA</span>
+    <span>Guide utilisateur · Espace Assurance Qualité</span>
+</footer>
+
+</main>
+
+<script>
+
+// Recherche dans le guide
+const search = document.getElementById("guideSearch");
+const sections = document.querySelectorAll(".guide-section");
+
+search.addEventListener("input", function() {
+    const value = this.value.trim().toLowerCase();
+
+    sections.forEach(section => {
+        const content = section.textContent.toLowerCase();
+
+        section.classList.toggle(
+            "hidden",
+            value !== "" && !content.includes(value)
+        );
+    });
+});
+
+// Questions fréquentes
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", function() {
+        const item = this.closest(".faq-item");
+        item.classList.toggle("open");
+    });
+});
+
+</script>
+
+</body>
+</html>

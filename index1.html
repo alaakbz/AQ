@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRODERMA — Vue d’ensemble</title>
+<style>
+/* --- NOUVELLE CHARTE GRAPHIQUE --- */
+:root {
+  --navy: #1a2b5e;       /* Bleu foncé du logo et du texte principal */
+  --light-blue: #7ab7e6; /* Bleu clair du logo */
+  --bg-color: #f8f9fb;   /* Fond très clair style SaaS */
+  --sidebar-bg: #ffffff; /* Fond blanc pour la sidebar */
+  --border-color: #e5e9f0;
+  --text-muted: #6b778c;
+  --red: #d9534f;
+  --orange: #f0ad4e;
+  --green: #5cb85c;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-color);
+  font: 14px/1.5 var(--font-sans);
+  color: var(--navy);
+}
+
+button, input, select, textarea { font: inherit; }
+button, a { cursor: pointer; }
+
+/* Boutons */
+button {
+  border: 1px solid var(--border-color);
+  background: white;
+  color: var(--navy);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+button:hover { background: #f0f4f8; border-color: #cbd2dc; }
+button.primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+button.primary:hover { background: #131f45; }
+
+/* Sidebar */
+aside {
+  position: fixed;
+  width: 250px;
+  inset: 0 auto 0 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Logo intégré */
+.brand-logo {
+  width: 100%;
+  max-width: 180px;
+  margin-bottom: 40px;
+}
+.brand-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.workspace {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 10px 15px;
+  font-weight: 600;
+}
+.workspace small {
+  display: block;
+  letter-spacing: 0;
+  margin-top: 4px;
+  text-transform: none;
+  font-weight: normal;
+}
+
+nav a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  padding: 12px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+nav a:hover { background: #f4f6fa; color: var(--navy); }
+nav a.active {
+  background: #eef1f6;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.aside-bottom {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 16px 0; }
+
+/* Main Content */
+main { margin-left: 250px; }
+
+header {
+  height: 70px;
+  background: white;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header .breadcrumb { font-size: 13px; color: var(--text-muted); }
+header .breadcrumb strong { color: var(--navy); }
+header label { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+
+select {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--navy);
+  font-weight: 500;
+  outline: none;
+}
+
+/* Notice */
+.notice {
+  background: #fdfaf0;
+  color: #8a7a45;
+  padding: 10px 40px;
+  font-size: 11px;
+  border-bottom: 1px solid #f2ebd9;
+  text-align: center;
+}
+
+/* App Content */
+#app { padding: 40px; max-width: 1300px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: normal;
+  color: var(--navy);
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+}
+
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 15px 0; color: var(--navy); }
+h3 { font-size: 14px; margin: 0 0 12px 0; }
+
+.muted, small { color: var(--text-muted); }
+p { margin: 5px 0 20px; font-size: 14px; color: var(--text-muted); }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Stats Cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 30px 0;
+}
+.stat {
+  padding: 24px;
+  text-align: left;
+  border: 1px solid var(--border-color);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.stat strong {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: normal;
+  color: var(--navy);
+  display: block;
+  margin: 10px 0 5px;
+}
+.stat small { font-size: 12px; color: var(--text-muted); }
+
+/* Panels */
+.panel {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+/* Tags / Pills */
+.pill {
+  display: inline-block;
+  border-radius: 4px;
+  background: #eef2f6;
+  color: var(--navy);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill.red { background: #fdf0ef; color: var(--red); }
+.pill.blue { background: #eef4fc; color: #2b6cb0; }
+
+/* Table */
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+}
+td { padding: 18px 10px; border-bottom: 1px solid var(--border-color); color: var(--navy); }
+tr.clickable:hover { background: #f8fafc; cursor: pointer; }
+td strong { display: block; font-weight: 500; margin-bottom: 2px; }
+
+/* Misc */
+.line-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.line-item strong { color: var(--navy); }
+
+/* Progress bar custom colors like the image */
+.bar { height: 4px; border-radius: 2px; background: #eef2f6; margin-top: 8px; width: 100%; overflow: hidden; }
+.bar i { display: block; background: var(--navy); height: 100%; }
+
+footer {
+  padding: 24px 40px;
+  font-size: 11px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Responsiveness */
+@media(max-width: 1000px) {
+  aside { width: 200px; padding: 20px 15px; }
+  main { margin-left: 200px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+  header { padding: 0 20px; }
+  #app { padding: 24px; }
+  .top { flex-direction: column; }
+}
+@media(max-width: 650px) {
+  aside { position: static; width: auto; padding: 16px; border-right: none; border-bottom: 1px solid var(--border-color); }
+  .brand-logo { max-width: 140px; margin-bottom: 20px; }
+  .workspace, .aside-bottom { display: none; }
+  nav { display: flex; overflow: auto; margin-top: 10px; gap: 10px; }
+  nav a { min-width: max-content; margin: 0; font-size: 12px; padding: 8px 12px; }
+  main { margin: 0; }
+  header { height: auto; gap: 10px; flex-wrap: wrap; padding: 15px; }
+  .notice { padding: 10px 15px; }
+  .stats { gap: 12px; }
+  .stat { padding: 16px; }
+  .stat strong { font-size: 28px; }
+  h1 { font-size: 28px; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <!-- Intégration du logo PRODERMA à la place du texte -->
+  <div class="brand-logo">
+    <img src="img/logo.png" alt="PRODERMA Dermocosmétique">
+  </div>
+  
+  <div class="workspace">ESPACE QUALITÉ <small>V0.1 • Démonstration</small></div>
+  <nav>
+    <a href="index1.html" class="active">Vue d’ensemble</a>
+    <a href="register.html">Réclamations</a>
+    <a href="actions.html">Actions CAPA</a>
+    <a href="history.html">Historique</a>
+    <a href="specs.html">Guide & spécifications</a>
+    
+  </nav>
+  <div class="aside-bottom">
+    La qualité, à chaque étape.
+    <hr>
+    Revue du 28 octobre 2026<br>
+    Données de démonstration uniquement
+  </div>
+</aside>
+<main>
+  <header>
+    <div class="breadcrumb">Gestion des réclamations / <strong>Espace AQ</strong></div>
+    <label>Rôle simulé 
+      <select>
+        <option>AQ — Ikram</option>
+        <option>Commercial</option>
+        <option>E-commerce</option>
+        <option>SAV</option>
+        <option>Direction</option>
+        <option>IT</option>
+      </select>
+    </label>
+  </header>
+  <div class="notice">
+    DÉMONSTRATION PRIVÉE · Page statique. Accès métier simulés : ne pas saisir de données clients réelles.
+  </div>
+  <section id="app">
+    <div class="top">
+      <div>
+        <div class="eyebrow">PRODERMA / SUIVI QUALITÉ</div>
+        <h1>Chaque réclamation, une suite claire.</h1>
+        <p>Centraliser les signalements. Piloter les actions. Valider les clôtures.</p>
+      </div>
+      <div class="row">
+        <a href="register.html" style="text-decoration:none;"><button class="primary">＋ Déclarer une réclamation</button></a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        Ouvertes
+        <strong>01</strong>
+        <small>À prendre en charge</small>
+      </div>
+      <div class="stat">
+        Actions en cours
+        <strong>00</strong>
+        <small>Correctives &amp; préventives</small>
+      </div>
+      <div class="stat">
+        Dossiers en retard
+        <strong>01</strong>
+        <small>Échéance dépassée</small>
+      </div>
+      <div class="stat">
+        Clôtures validées
+        <strong>00</strong>
+        <small>Validation AQ enregistrée</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="top" style="margin-bottom: 20px; align-items: center;">
+          <h2>Priorités de l’Assurance Qualité</h2>
+          <a href="register.html" style="text-decoration:none;"><button>Tout consulter →</button></a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DOSSIER / OBJET</th>
+                <th>CANAL / RÉCEPTION</th>
+                <th>RESPONSABLE</th>
+                <th>STATUT</th>
+                <th>ÉCHÉANCE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="clickable">
+                <td>
+                  <small>REC-2026-DEMO-001</small>
+                  <strong>Erreur de livraison — reprise et régularisation</strong>
+                  <small>À obtenir · Lot À obtenir</small>
+                </td>
+                <td>E-commerce<br><small>Consommateur final</small><br><small>22/10/2026</small></td>
+                <td>Ikram Belkacem (AQ)</td>
+                <td><span class="pill red">Reçue AQ</span></td>
+                <td>27/10/2026<br><span class="pill red">En retard</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">POINT DE VIGILANCE</div>
+        <h2>Relier réception et AQ</h2>
+        <p style="margin-bottom: 20px;">Le premier enjeu : chaque canal doit alimenter le même registre.</p>
+        <div class="line-item"><strong>22 oct.</strong> <span>Réception WordPress</span></div>
+        <div class="line-item"><strong>24 oct.</strong> <span>Transfert à la direction</span></div>
+        <div class="line-item"><strong>AQ</strong> <span>Transmission réelle non attestée</span></div>
+        <p style="margin-top:20px; font-size:12px;">Le dossier témoin est reconstitué et anonymisé. Les étapes de traitement sont à tester.</p>
+        <a href="register.html" style="text-decoration:none;"><button style="width: 100%;">Ouvrir le scénario →</button></a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Répartition par niveau de distribution</h2>
+      <div class="line-item">Super-grossiste <span style="color: var(--navy);">0 dossier(s)</span></div>
+      <div class="line-item">Grossiste <span style="color: var(--navy);">0 dossier(s)</span></div>
+      <div class="line-item">Détaillant <span style="color: var(--navy);">0 dossier(s)</span></div>
+      <div class="line-item">Consommateur final <span style="color: var(--navy); font-weight: 600;">1 dossier(s)</span></div>
+      
+      <h2 style="margin-top:30px;">Répartition par canal</h2>
+      <div class="line-item">
+        <span>Commercial</span> <span style="color: var(--navy);">0 dossier(s)</span>
+        <div class="bar"><i style="width:0%"></i></div>
+      </div>
+      <div class="line-item">
+        <span>E-commerce</span> <span style="color: var(--navy); font-weight: 600;">1 dossier(s)</span>
+        <div class="bar"><i style="width:100%; background: var(--light-blue);"></i></div>
+      </div>
+      <div class="line-item">
+        <span>SAV</span> <span style="color: var(--navy);">0 dossier(s)</span>
+        <div class="bar"><i style="width:0%"></i></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>PRODERMA · Réclamations &amp; CAPA</span>
+    <span>Prototype de revue — aucune clôture réelle ni décision de remboursement</span>
+  </footer>
+</main>
+</body>
+</html>s

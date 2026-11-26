@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODERMA — Registre des réclamations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --navy: #1a2b5e;
+    --light-blue: #7ab7e6;
+    --bg-color: #f8f9fb;
+    --sidebar-bg: #ffffff;
+    --border-color: #e5e9f0;
+    --text-muted: #6b778c;
+    --red: #d9534f;
+    --orange: #f0ad4e;
+    --green: #5cb85c;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg-color);
+    font: 14px/1.5 var(--font-sans);
+    color: var(--navy);
+}
+
+button, input, select, textarea { font: inherit; font-family: var(--font-sans); }
+button, a { cursor: pointer; }
+
+/* --- BOUTONS --- */
+button {
+    border: 1px solid var(--border-color);
+    background: white;
+    color: var(--navy);
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+button:hover { background: #f0f4f8; border-color: #cbd2dc; }
+button.primary { background: var(--navy); color: white; border-color: var(--navy); }
+button.primary:hover { background: #131f45; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* --- SIDEBAR --- */
+aside {
+    position: fixed;
+    width: 250px;
+    inset: 0 auto 0 0;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand-logo { width: 100%; max-width: 180px; margin-bottom: 40px; }
+.brand-logo img { width: 100%; height: auto; display: block; }
+
+.workspace {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 10px 15px;
+    font-weight: 600;
+}
+.workspace small {
+    display: block;
+    letter-spacing: 0;
+    margin-top: 4px;
+    text-transform: none;
+    font-weight: normal;
+}
+
+nav a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    padding: 12px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+nav a:hover { background: #f4f6fa; color: var(--navy); }
+nav a.active { background: #eef1f6; color: var(--navy); font-weight: 600; }
+
+.aside-bottom {
+    margin-top: auto;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 16px 0; }
+
+/* --- MAIN --- */
+main { margin-left: 250px; }
+
+header {
+    min-height: 70px;
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+header .breadcrumb { font-size: 13px; color: var(--text-muted); }
+header .breadcrumb .muted { color: var(--text-muted); }
+header label { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+
+select {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: var(--navy);
+    font-weight: 500;
+    outline: none;
+}
+
+.notice {
+    background: #fdfaf0;
+    color: #8a7a45;
+    padding: 10px 40px;
+    font-size: 11px;
+    border-bottom: 1px solid #f2ebd9;
+    text-align: center;
+}
+
+#app { padding: 40px; max-width: 1400px; margin: 0 auto; }
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: normal;
+    color: var(--navy);
+    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
+}
+
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 15px 0; color: var(--navy); }
+h3 { font-size: 14px; margin: 0 0 12px 0; }
+
+.muted, small { color: var(--text-muted); }
+p { margin: 5px 0 20px; font-size: 14px; color: var(--text-muted); }
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.panel {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.pill {
+    display: inline-block;
+    border-radius: 4px;
+    background: #eef2f6;
+    color: var(--navy);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.pill.red { background: #fdf0ef; color: var(--red); }
+.pill.blue { background: #eef4fc; color: #2b6cb0; }
+
+.table-wrap { overflow: auto; }
+
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+}
+td { padding: 18px 10px; border-bottom: 1px solid var(--border-color); color: var(--navy); }
+tr.clickable:hover { background: #f8fafc; cursor: pointer; }
+td strong { display: block; font-weight: 500; margin-bottom: 2px; }
+
+.filters { display: flex; gap: 10px; margin: 18px 0; }
+.filters input { flex: 1; }
+
+input, textarea, select { width: 100%; }
+
+.filters input,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 11px;
+    background: white;
+    color: var(--navy);
+    font-family: var(--font-sans);
+}
+.filters input:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 3px rgba(122, 183, 230, 0.15);
+}
+
+.form-group textarea { min-height: 100px; resize: vertical; }
+
+.empty { padding: 35px; color: var(--text-muted); text-align: center; }
+
+footer {
+    padding: 24px 40px;
+    font-size: 11px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* --- MODAL --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 43, 94, 0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+}
+.modal-overlay.show { display: flex; }
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(26, 43, 94, 0.25);
+}
+
+.modal-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 2;
+    border-radius: 12px 12px 0 0;
+}
+.modal-header h2 { margin: 0; font-family: var(--font-serif); font-weight: normal; font-size: 24px; color: var(--navy); }
+
+.close-btn {
+    border: none;
+    font-size: 24px;
+    padding: 3px 10px;
+    color: var(--text-muted);
+    background: transparent;
+    line-height: 1;
+}
+.close-btn:hover { background: #f4f6fa; color: var(--navy); }
+
+.modal-body { padding: 25px 26px; }
+
+.form-section { margin-bottom: 25px; }
+.form-section h3 {
+    color: var(--navy);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--navy); }
+.form-group label span { color: var(--red); }
+.full-width { grid-column: 1 / -1; }
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+#message {
+    display: none;
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    background: #eef7f0;
+    color: #2d6a4f;
+    border: 1px solid #cfe8d8;
+    font-size: 13px;
+}
+
+.action-cell { white-space: nowrap; }
+.action-btn { padding: 6px 10px; font-size: 11px; margin: 2px; border-radius: 5px; }
+.action-btn.edit { color: var(--navy); border-color: #c9d3e6; }
+.action-btn.edit:hover { background: #eef2f9; }
+.action-btn.delete { color: var(--red); border-color: #f0cdc8; }
+.action-btn.delete:hover { background: #fdf0ef; }
+
+@media(max-width:1000px) {
+    aside { width: 200px; padding: 20px 15px; }
+    main { margin-left: 200px; }
+    header { padding: 0 20px; }
+    #app { padding: 24px; }
+    .top { align-items: flex-start; flex-direction: column; }
+}
+
+@media(max-width:650px) {
+    aside { position: static; width: auto; padding: 16px; border-right: none; border-bottom: 1px solid var(--border-color); }
+    .brand-logo { max-width: 140px; margin-bottom: 20px; }
+    .workspace, .aside-bottom { display: none; }
+    nav { display: flex; overflow: auto; margin-top: 10px; gap: 10px; }
+    nav a { min-width: max-content; margin: 0; font-size: 12px; padding: 8px 12px; }
+    main { margin: 0; }
+    header { height: auto; gap: 10px; flex-wrap: wrap; padding: 15px; }
+    .notice { padding: 10px 18px; }
+    .filters { flex-wrap: wrap; }
+    .form-grid { grid-template-columns: 1fr; }
+    .full-width { grid-column: auto; }
+    footer { flex-direction: column; text-align: center; }
+    h1 { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside>
+    <div class="brand-logo">
+        <img src="img/logo.png" alt="PRODERMA Dermocosmétique">
+    </div>
+
+    <div class="workspace">
+        ESPACE QUALITÉ
+        <small>V0.1 • Démonstration</small>
+    </div>
+
+    <nav>
+        <a href="index1.html">Vue d’ensemble</a>
+        <a href="register.html" class="active">Réclamations</a>
+        <a href="actions.html">Actions CAPA</a>
+        <a href="history.html">Historique</a>
+        <a href="specs.html">Guide & spécifications</a>
+        
+    </nav>
+
+    <div class="aside-bottom">
+        La qualité, à chaque étape.
+        <hr>
+        Revue du 28 octobre 2026<br>
+        Données de démonstration uniquement
+    </div>
+</aside>
+
+<main>
+
+<header>
+    <div class="breadcrumb">
+        Gestion des réclamations
+        <span class="muted">/ Espace AQ</span>
+    </div>
+
+    <label>
+        Rôle simulé
+        <select>
+            <option>AQ — Ikram</option>
+            <option>Commercial</option>
+            <option>E-commerce</option>
+            <option>Direction</option>
+            <option>IT</option>
+        </select>
+    </label>
+</header>
+
+<div class="notice">
+    DÉMONSTRATION PRIVÉE · Page statique. Accès métier simulés : ne pas saisir de données clients réelles.
+</div>
+
+<section id="app">
+
+    <div class="top">
+        <div>
+            <div class="eyebrow">PRODERMA / SUIVI QUALITÉ</div>
+            <h1>Registre des réclamations</h1>
+            <p>Une référence unique, du signalement à la clôture.</p>
+        </div>
+
+        <div class="row">
+            <button class="primary" id="openForm">
+                ＋ Déclarer une réclamation
+            </button>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="row">
+            <button disabled>Exporter CSV</button>
+            <button disabled>Dossier audit JSON</button>
+        </div>
+
+        <div class="filters">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Rechercher : référence, produit, lot, responsable…"
+            >
+
+            <select id="statusFilter">
+                <option value="">Tous les statuts</option>
+                <option value="Reçue AQ">Reçue AQ</option>
+                <option value="En investigation">En investigation</option>
+                <option value="CAPA en cours">CAPA en cours</option>
+                <option value="À valider AQ">À valider AQ</option>
+                <option value="Clôturée">Clôturée</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DOSSIER / OBJET</th>
+                        <th>CANAL / RÉCEPTION</th>
+                        <th>RESPONSABLE</th>
+                        <th>STATUT</th>
+                        <th>ÉCHÉANCE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="claimsTable"></tbody>
+            </table>
+        </div>
+
+        <small id="countLabel">0 dossier(s)</small>
+    </div>
+
+</section>
+
+<footer>
+    <span>PRODERMA · Réclamations &amp; CAPA</span>
+    <span>Prototype de revue — aucune clôture réelle ni décision de remboursement</span>
+</footer>
+
+</main>
+
+
+<!-- FENÊTRE DU FORMULAIRE -->
+
+<div class="modal-overlay" id="formModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <div class="eyebrow" id="modalEyebrow">PRODERMA / NOUVEAU DOSSIER</div>
+                <h2 id="modalTitle">Déclarer une réclamation</h2>
+            </div>
+
+            <button type="button" class="close-btn" id="closeForm">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div id="message"></div>
+
+            <form id="claimForm">
+
+                <div class="form-section">
+                    <h3>01 — Informations générales</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Date de réception <span>*</span></label>
+                            <input type="date" id="receptionDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Canal de réception <span>*</span></label>
+                            <select id="channel" required>
+                                <option value="">Sélectionner un canal</option>
+                                <option>Commercial</option>
+                                <option>E-commerce</option>
+                                <option>SAV</option>
+                                <option>Téléphone</option>
+                                <option>E-mail</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type de réclamation <span>*</span></label>
+                            <select id="claimType" required>
+                                <option value="">Sélectionner un type</option>
+                                <option>Qualité du produit</option>
+                                <option>Erreur de livraison</option>
+                                <option>Produit endommagé</option>
+                                <option>Produit non conforme</option>
+                                <option>Retard de livraison</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Origine de la réclamation</label>
+                            <select id="origin">
+                                <option value="">Sélectionner</option>
+                                <option>Consommateur final</option>
+                                <option>Distributeur</option>
+                                <option>Pharmacie</option>
+                                <option>Service interne</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="form-section">
+                    <h3>02 — Informations produit</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Nom du produit <span>*</span></label>
+                            <input type="text" id="product" placeholder="Nom du produit" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Numéro de lot</label>
+                            <input type="text" id="lot" placeholder="Ex : LOT-2026-001">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Référence produit</label>
+                            <input type="text" id="productRef" placeholder="Référence du produit">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quantité concernée</label>
+                            <input type="number" id="quantity" min="0" placeholder="Quantité">
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="form-section">
+                    <h3>03 — Informations du réclamant</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Nom du réclamant</label>
+                            <input type="text" id="customer" placeholder="Nom ou organisme">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Coordonnées</label>
+                            <input type="text" id="contact" placeholder="Téléphone ou e-mail">
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="form-section">
+                    <h3>04 — Description de la réclamation</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label>Objet de la réclamation <span>*</span></label>
+                            <input type="text" id="subject" placeholder="Résumer le problème" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Description détaillée <span>*</span></label>
+                            <textarea id="description" placeholder="Décrire la réclamation et les circonstances..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Responsable AQ</label>
+                            <input type="text" id="responsible" value="Ikram Belkacem (AQ)">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date limite de traitement</label>
+                            <input type="date" id="deadline">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Pièces justificatives</label>
+                            <input type="file" id="attachments" multiple accept=".pdf,.png,.jpg,.jpeg,.txt">
+                            <small>Formats acceptés : PDF, PNG, JPG, TXT.</small>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="button" id="cancelForm">Annuler</button>
+                    <button type="submit" class="primary" id="submitClaimBtn">Enregistrer la réclamation</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+// RÉCUPÉRATION DES DONNÉES
+
+const STORAGE_KEY = "proderma-reclamations-v1";
+
+// Cinq réclamations fictives pour la démonstration AQ.
+// Elles sont ajoutées uniquement si le registre est encore vide.
+const demoClaims = [
+    {
+        reference: "REC-2026-001",
+        receptionDate: "2026-11-10",
+        channel: "E-mail",
+        claimType: "Qualité du produit",
+        origin: "Pharmacie",
+        product: "Crème hydratante PRODERMA",
+        lot: "LOT-2026-001",
+        productRef: "PRD-001",
+        quantity: "15",
+        customer: "Pharmacie El Amal",
+        contact: "contact@exemple.dz",
+        subject: "Texture anormale du produit",
+        description: "La pharmacie signale que plusieurs unités présentent une texture plus liquide que celle habituellement observée. Une vérification du lot est demandée.",
+        responsible: "Ikram Belkacem (AQ)",
+        deadline: "2026-11-20",
+        attachments: ["photo-texture.jpg"],
+        status: "Reçue AQ",
+        createdAt: "2026-11-10T09:00:00.000Z",
+        updatedAt: null
+    },
+    {
+        reference: "REC-2026-002",
+        receptionDate: "2026-11-11",
+        channel: "SAV",
+        claimType: "Produit endommagé",
+        origin: "Distributeur",
+        product: "Sérum visage PRODERMA",
+        lot: "LOT-2026-015",
+        productRef: "PRD-015",
+        quantity: "8",
+        customer: "Distributeur Nord",
+        contact: "0550000000",
+        subject: "Flacons cassés à la réception",
+        description: "Le distributeur signale la réception de huit flacons cassés. Les emballages présentent des traces de choc pendant le transport.",
+        responsible: "Ikram Belkacem (AQ)",
+        deadline: "2026-11-21",
+        attachments: ["flacons-endommages.jpg"],
+        status: "Reçue AQ",
+        createdAt: "2026-11-11T10:00:00.000Z",
+        updatedAt: null
+    },
+    {
+        reference: "REC-2026-003",
+        receptionDate: "2026-11-12",
+        channel: "Commercial",
+        claimType: "Erreur de livraison",
+        origin: "Consommateur final",
+        product: "Gel nettoyant PRODERMA",
+        lot: "LOT-2026-022",
+        productRef: "PRD-022",
+        quantity: "3",
+        customer: "Client Exemple",
+        contact: "client@exemple.dz",
+        subject: "Produit reçu différent de la commande",
+        description: "Le client indique avoir commandé trois gels nettoyants, mais avoir reçu trois crèmes hydratantes à la place. Une vérification de la préparation de commande est demandée.",
+        responsible: "Ikram Belkacem (AQ)",
+        deadline: "2026-11-22",
+        attachments: ["bon-livraison.pdf"],
+        status: "Reçue AQ",
+        createdAt: "2026-11-12T11:00:00.000Z",
+        updatedAt: null
+    },
+    {
+        reference: "REC-2026-004",
+        receptionDate: "2026-11-13",
+        channel: "Téléphone",
+        claimType: "Produit non conforme",
+        origin: "Consommateur final",
+        product: "Lotion corporelle PRODERMA",
+        lot: "LOT-2026-030",
+        productRef: "PRD-030",
+        quantity: "2",
+        customer: "Client Exemple 2",
+        contact: "0660000000",
+        subject: "Étiquette incorrecte",
+        description: "Le client constate une différence entre les informations indiquées sur l'étiquette et celles présentées sur la fiche produit. Une vérification de la conformité de l'étiquetage est nécessaire.",
+        responsible: "Ikram Belkacem (AQ)",
+        deadline: "2026-11-23",
+        attachments: ["etiquette-produit.jpg"],
+        status: "Reçue AQ",
+        createdAt: "2026-11-13T12:00:00.000Z",
+        updatedAt: null
+    },
+    {
+        reference: "REC-2026-005",
+        receptionDate: "2026-11-14",
+        channel: "E-commerce",
+        claimType: "Retard de livraison",
+        origin: "Consommateur final",
+        product: "Crème solaire PRODERMA",
+        lot: "LOT-2026-040",
+        productRef: "PRD-040",
+        quantity: "1",
+        customer: "Client Exemple 3",
+        contact: "client3@exemple.dz",
+        subject: "Commande non reçue dans les délais",
+        description: "Le client indique que sa commande n'a pas été livrée à la date prévue. Une vérification auprès du service livraison est demandée.",
+        responsible: "Ikram Belkacem (AQ)",
+        deadline: "2026-11-24",
+        attachments: ["suivi-commande.pdf"],
+        status: "Reçue AQ",
+        createdAt: "2026-11-14T08:00:00.000Z",
+        updatedAt: null
+    }
+];
+
+let claims = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+if (!Array.isArray(claims)) claims = [];
+
+// Ajouter les exemples manquants sans supprimer les réclamations déjà saisies.
+const existingReferences = new Set(claims.map(claim => claim.reference));
+const missingDemoClaims = demoClaims.filter(claim => !existingReferences.has(claim.reference));
+if (missingDemoClaims.length > 0) {
+    claims = [...missingDemoClaims, ...claims];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(claims));
+}
+let editingReference = null;
+
+
+// ÉLÉMENTS HTML
+
+const modal = document.getElementById("formModal");
+const form = document.getElementById("claimForm");
+const table = document.getElementById("claimsTable");
+const message = document.getElementById("message");
+
+
+// OUVRIR / FERMER LE FORMULAIRE
+
+document.getElementById("openForm").addEventListener("click", () => {
+    editingReference = null;
+    form.reset();
+    setFormMode(false);
+    modal.classList.add("show");
+    document.getElementById("receptionDate").value =
+        new Date().toISOString().split("T")[0];
+});
+
+function setFormMode(isEditing) {
+    document.getElementById("modalEyebrow").textContent =
+        isEditing ? "PRODERMA / MODIFICATION DU DOSSIER" : "PRODERMA / NOUVEAU DOSSIER";
+    document.getElementById("modalTitle").textContent =
+        isEditing ? "Modifier la réclamation" : "Déclarer une réclamation";
+    document.getElementById("submitClaimBtn").textContent =
+        isEditing ? "Enregistrer les modifications" : "Enregistrer la réclamation";
+}
+
+function closeModal() {
+    modal.classList.remove("show");
+    form.reset();
+    editingReference = null;
+    setFormMode(false);
+    message.style.display = "none";
+}
+
+document.getElementById("closeForm").addEventListener("click", closeModal);
+document.getElementById("cancelForm").addEventListener("click", closeModal);
+
+modal.addEventListener("click", function(e) {
+    if (e.target === modal) closeModal();
+});
+
+
+// GÉNÉRER UNE RÉFÉRENCE UNIQUE
+
+function generateReference() {
+    const year = new Date().getFullYear();
+    let number = claims.length + 1;
+    let reference;
+
+    do {
+        reference = `REC-${year}-${String(number).padStart(3, "0")}`;
+        number++;
+    } while (claims.some(claim => claim.reference === reference));
+
+    return reference;
+}
+
+
+// ENREGISTRER UNE RÉCLAMATION
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const files = document.getElementById("attachments").files;
+
+    for (let file of files) {
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Chaque fichier doit être inférieur à 2 Mo.");
+            return;
+        }
+    }
+
+    const existingClaim = editingReference
+        ? claims.find(item => item.reference === editingReference)
+        : null;
+
+    const newAttachments = Array.from(files).map(file => file.name);
+
+    const claimData = {
+        reference: editingReference || generateReference(),
+        receptionDate: document.getElementById("receptionDate").value,
+        channel: document.getElementById("channel").value,
+        claimType: document.getElementById("claimType").value,
+        origin: document.getElementById("origin").value,
+        product: document.getElementById("product").value,
+        lot: document.getElementById("lot").value,
+        productRef: document.getElementById("productRef").value,
+        quantity: document.getElementById("quantity").value,
+        customer: document.getElementById("customer").value,
+        contact: document.getElementById("contact").value,
+        subject: document.getElementById("subject").value,
+        description: document.getElementById("description").value,
+        responsible: document.getElementById("responsible").value,
+        deadline: document.getElementById("deadline").value,
+        attachments: [
+            ...(existingClaim?.attachments || []),
+            ...newAttachments
+        ],
+        status: existingClaim?.status || "Reçue AQ",
+        createdAt: existingClaim?.createdAt || new Date().toISOString(),
+        updatedAt: editingReference ? new Date().toISOString() : null
+    };
+
+    if (editingReference) {
+        const index = claims.findIndex(item => item.reference === editingReference);
+        if (index !== -1) claims[index] = claimData;
+    } else {
+        claims.unshift(claimData);
+    }
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(claims));
+    renderClaims();
+
+    message.textContent = editingReference
+        ? "La réclamation a été modifiée avec succès."
+        : "La réclamation a été enregistrée avec succès. Référence : " + claimData.reference;
+
+    message.style.display = "block";
+
+    setTimeout(() => closeModal(), 1200);
+});
+
+function editClaim(reference) {
+    const claim = claims.find(item => item.reference === reference);
+    if (!claim) return;
+
+    editingReference = reference;
+    form.reset();
+    setFormMode(true);
+
+    const fields = [
+        "receptionDate", "channel", "claimType", "origin",
+        "product", "lot", "productRef", "quantity",
+        "customer", "contact", "subject", "description",
+        "responsible", "deadline"
+    ];
+
+    fields.forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.value = claim[id] || "";
+    });
+
+    document.getElementById("attachments").value = "";
+
+    modal.classList.add("show");
+}
+
+function deleteClaim(reference) {
+    const claim = claims.find(item => item.reference === reference);
+    if (!claim) return;
+
+    const confirmed = confirm(
+        "Voulez-vous vraiment supprimer la réclamation " + reference + " ?\nCette action est irréversible."
+    );
+
+    if (!confirmed) return;
+
+    claims = claims.filter(item => item.reference !== reference);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(claims));
+    renderClaims();
+}
+
+// AFFICHER LES RÉCLAMATIONS
+
+function renderClaims() {
+
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+
+    const filteredClaims = claims.filter(claim => {
+
+        const text = [
+            claim.reference,
+            claim.product,
+            claim.lot,
+            claim.subject,
+            claim.responsible,
+            claim.channel
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = text.includes(search);
+        const matchesStatus = !status || claim.status === status;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    table.innerHTML = "";
+
+    if (filteredClaims.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Aucune réclamation trouvée.
+                </td>
+            </tr>
+        `;
+    }
+
+    filteredClaims.forEach(claim => {
+
+        const date = claim.receptionDate
+            ? new Date(claim.receptionDate + "T00:00:00").toLocaleDateString("fr-FR")
+            : "—";
+
+        const deadline = claim.deadline
+            ? new Date(claim.deadline + "T00:00:00").toLocaleDateString("fr-FR")
+            : "Non définie";
+
+        const isLate = claim.deadline &&
+            new Date(claim.deadline + "T23:59:59") < new Date() &&
+            claim.status !== "Clôturée";
+
+        const row = document.createElement("tr");
+        row.className = "clickable";
+
+        const cells = [
+            `<small>${escapeHTML(claim.reference)}</small>
+             <strong>${escapeHTML(claim.subject)}</strong>
+             <small>${escapeHTML(claim.product)} · Lot ${escapeHTML(claim.lot || "Non renseigné")}</small>`,
+
+            `${escapeHTML(claim.channel)}<br>
+             <small>${escapeHTML(claim.origin || "Origine non précisée")}</small><br>
+             <small>${date}</small>`,
+
+            escapeHTML(claim.responsible || "Non attribué"),
+
+            `<span class="pill">${escapeHTML(claim.status)}</span>`,
+
+            `${deadline}<br>
+             ${isLate ? '<span class="pill red">En retard</span>' : ''}`
+        ];
+
+        cells.forEach(content => {
+            const td = document.createElement("td");
+            td.innerHTML = content;
+            row.appendChild(td);
+        });
+
+        const actionCell = document.createElement("td");
+        actionCell.className = "action-cell";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "action-btn edit";
+        editButton.textContent = "✎ Modifier";
+        editButton.addEventListener("click", event => {
+            event.stopPropagation();
+            editClaim(claim.reference);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "action-btn delete";
+        deleteButton.textContent = "✕ Supprimer";
+        deleteButton.addEventListener("click", event => {
+            event.stopPropagation();
+            deleteClaim(claim.reference);
+        });
+
+        actionCell.append(editButton, deleteButton);
+        row.appendChild(actionCell);
+
+        row.addEventListener("click", () => showDetails(claim));
+
+        table.appendChild(row);
+    });
+
+    document.getElementById("countLabel").textContent =
+        filteredClaims.length + " dossier(s)";
+}
+
+
+// PROTECTION DE L'AFFICHAGE DU TEXTE
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+// AFFICHER LES DÉTAILS D'UNE RÉCLAMATION
+
+function showDetails(claim) {
+
+    const files = claim.attachments && claim.attachments.length
+        ? claim.attachments.map(file => escapeHTML(file)).join("\n")
+        : "Aucun fichier joint";
+
+    alert(
+        "RÉCLAMATION : " + claim.reference +
+        "\n\nObjet : " + claim.subject +
+        "\nProduit : " + claim.product +
+        "\nLot : " + (claim.lot || "Non renseigné") +
+        "\nCanal : " + claim.channel +
+        "\nRéclamant : " + (claim.customer || "Non renseigné") +
+        "\nResponsable : " + (claim.responsible || "Non attribué") +
+        "\nStatut : " + claim.status +
+        "\nDescription : " + claim.description +
+        "\nPièces jointes : " + files
+    );
+}
+
+
+// RECHERCHE ET FILTRES
+
+document.getElementById("searchInput").addEventListener("input", renderClaims);
+document.getElementById("statusFilter").addEventListener("change", renderClaims);
+
+
+// AFFICHAGE INITIAL
+
+renderClaims();
+
+</script>
+
+</body>
+</html>
